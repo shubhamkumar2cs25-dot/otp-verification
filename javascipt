@@ -1,0 +1,28 @@
+ let generatedOTP = "";
+
+    function generateOTP() {
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById("otpMessage").innerHTML =
+            "Your OTP is: " + generatedOTP;
+
+        document.getElementById("result").innerHTML = "";
+    }
+
+    function verifyOTP() {
+        let enteredOTP =
+            document.getElementById("otpInput").value;
+
+        if (generatedOTP === "") {
+            document.getElementById("result").innerHTML =
+                "Please generate OTP first!";
+        }
+        else if (enteredOTP === String(generatedOTP)) {
+            document.getElementById("result").innerHTML =
+                "OTP Verified Successfully!";
+        }
+        else {
+            document.getElementById("result").innerHTML =
+                "Invalid OTP! Try Again.";
+        }
+    }
