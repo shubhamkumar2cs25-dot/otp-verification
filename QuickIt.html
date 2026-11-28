@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Generation</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>OTP Verification</h2>
+
+    <button onclick="generateOTP()">Generate OTP</button>
+
+    <p id="otpMessage"></p>
+
+    <input type="text" id="otpInput"
+           placeholder="Enter 6-digit OTP"
+           maxlength="10">
+
+    <br>
+
+    <button onclick="verifyOTP()">Verify OTP</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+    let generatedOTP = "";
+
+    function generateOTP() {
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById("otpMessage").innerHTML =
+            "Your OTP is: " + generatedOTP;
+
+        document.getElementById("result").innerHTML = "";
+    }
+
+    function verifyOTP() {
+        let enteredOTP =
+            document.getElementById("otpInput").value;
+
+        if (generatedOTP === "") {
+            document.getElementById("result").innerHTML =
+                "Please generate OTP first!";
+        }
+        else if (enteredOTP === String(generatedOTP)) {
+            document.getElementById("result").innerHTML =
+                "OTP Verified Successfully!";
+        }
+        else {
+            document.getElementById("result").innerHTML =
+                "Invalid OTP! Try Again.";
+        }
+    }
+</script>
+
+</body>
